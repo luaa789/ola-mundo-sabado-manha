@@ -1,0 +1,57 @@
+[gd_scene format=3 uid="uid://dkmn6imoq7vis"]
+
+[ext_resource type="Theme" uid="uid://c8ki71kvovcv2" path="res://assets/temas/titlescreentheme.tres" id="1_aklge"]
+[ext_resource type="Script" uid="uid://bybxg4v87ngg6" path="res://menu_screen.gd" id="2_45xmf"]
+
+[node name="Filesscreen" type="Control" unique_id=596074842]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Background" type="ColorRect" parent="." unique_id=1820799118]
+layout_mode = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+color = Color(0.99167997, 0.7308715, 0.7486072, 1)
+
+[node name="Titulo" type="Label" parent="." unique_id=1220700116]
+layout_mode = 0
+offset_left = 560.0
+offset_top = 7.0
+offset_right = 1382.0
+offset_bottom = 209.0
+theme = ExtResource("1_aklge")
+text = "Olá Mundo"
+horizontal_alignment = 1
+
+[node name="Menu" type="Panel" parent="." unique_id=1477949260]
+layout_mode = 0
+offset_left = 679.0
+offset_top = 312.0
+offset_right = 1243.0
+offset_bottom = 967.0
+script = ExtResource("2_45xmf")
+
+[node name="Jogar" type="Button" parent="Menu" unique_id=219858460]
+layout_mode = 0
+offset_left = 58.0
+offset_top = 80.0
+offset_right = 491.0
+offset_bottom = 290.0
+theme = ExtResource("1_aklge")
+text = "Jogar"
+
+[node name="Sair" type="Button" parent="Menu" unique_id=194346188]
+layout_mode = 0
+offset_left = 122.0
+offset_top = 400.0
+offset_right = 415.0
+offset_bottom = 610.0
+theme = ExtResource("1_aklge")
+text = "Sair"
+
+[connection signal="pressed" from="Menu/Jogar" to="Menu" method="_on_jogar_pressed"]
+[connection signal="pressed" from="Menu/Sair" to="Menu" method="_on_sair_pressed"]
